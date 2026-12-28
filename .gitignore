@@ -9,3 +9,7 @@ next-env.d.ts
 .env
 # chứng chỉ HTTPS tự ký của `next dev --experimental-https`
 certificates
+
+# Playwright
+/test-results
+/playwright-report

@@ -44,3 +44,28 @@ npm run start
 3. Chạy lại `npm run dev`.
 
 **Không commit `.env.local`.** Cài Supabase local / project thật, chạy migration, kiểm thử: [docs/MOI-TRUONG.md](docs/MOI-TRUONG.md). Quy tắc làm việc với repo: [CLAUDE.md](CLAUDE.md).
+
+## Kiểm thử (bài thực hành 5)
+
+Lần đầu cần cài thư viện và trình duyệt cho Playwright:
+
+```bash
+npm install
+npx playwright install chromium
+```
+
+Chạy **toàn bộ test bằng một lệnh** (cần mở Docker Desktop trước):
+
+```bash
+npm test
+```
+
+| Lệnh | Chạy gì | Cần Docker |
+|---|---|---|
+| `npm run test:unit` | 8 unit test | Không |
+| `npm run test:integration` | 8 integration test, tự bật rồi tự xóa database tạm | Có |
+| `npm run test:e2e` | 2 E2E, web chạy bằng dữ liệu mẫu | Không |
+
+Tài liệu: [TEST_PLAN.md](docs/TEST_PLAN.md), [TEST_CASES.md](docs/TEST_CASES.md), [BUGS.md](docs/BUGS.md), [test-results.txt](docs/test-results.txt).
+
+TC-13 đang đỏ vì một lỗi thật của web (BUG-01), nên `npm test` báo có test đỏ là đúng.

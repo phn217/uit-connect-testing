@@ -9,6 +9,10 @@
     "lint": "tsc --noEmit",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
     "typecheck": "tsc --noEmit",
+    "test": "node tests/run-all.mjs",
+    "test:unit": "node tests/run-all.mjs unit",
+    "test:integration": "node tests/run-all.mjs integration",
+    "test:e2e": "node tests/run-all.mjs e2e",
     "test:db": "bash supabase/tests/local/run.sh",
     "test:backend": "bash tests/backend/run.sh",
     "test:ucai": "tsx --require ./tests/backend/server-only-stub.cjs --test --test-reporter=spec tests/ucai/ucai.test.ts",
@@ -34,6 +38,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
