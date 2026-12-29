@@ -1,5 +1,11 @@
 # Test plan rút gọn
 
+Nhóm thực hiện (cùng làm, mỗi bạn tự nộp):
+
+- Phan Thị Thùy Trang, 24521820
+- Nguyễn Phi Nhung, 24521282
+- Võ Kiều Oanh, 24521286
+
 ## 1. Phạm vi
 
 | Chức năng | Vì sao chọn |

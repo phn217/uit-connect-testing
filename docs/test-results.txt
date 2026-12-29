@@ -1,0 +1,73 @@
+Kết quả kiểm thử UIT Connect
+Thời gian: 11:35:57 29/12/2026
+Máy: Windows_NT 10.0.26300, Node v24.21.0
+Commit: bdc3d9d
+
+===== UNIT TEST =====
+✔ TC-01 Mật khẩu 7, 8, 72, 73 ký tự (giá trị biên) (2.924ms)
+✔ TC-02 Email sai định dạng bị từ chối, email trường và email ngoài đều nhận (phân vùng tương đương) (0.6301ms)
+✔ TC-03 Số điện thoại 7, 8, 20, 21 chữ số, bỏ trống (giá trị biên) (0.3344ms)
+✔ TC-04 Sau khi đăng nhập không bị chuyển ra trang ngoài (bảng quyết định) (0.1732ms)
+✔ TC-07 Biểu mẫu gửi kết nối thiếu thông tin (bảng quyết định) (3.0634ms)
+✔ TC-08 Thư ngỏ gửi nhóm 9, 10, 3000, 3001 ký tự (giá trị biên) (0.4336ms)
+✔ TC-05 Tên nhóm 1, 2, 100, 101 ký tự (giá trị biên) (2.5484ms)
+✔ TC-06 Mã tham gia nhóm: độ dài 5, 6, 40, 41 và ký tự lạ (giá trị biên) (0.512ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 323.929
+
+===== INTEGRATION TEST =====
+Đang dựng database tạm (lần đầu phải tải PostgreSQL và PostgREST nên hơi lâu)...
+✔ TC-09 Đăng ký bằng email trường: tạo đúng 1 hồ sơ sinh viên, tự lấy MSSV từ email (73.7975ms)
+✔ TC-10 Không tự nâng quyền được: lúc đăng ký và lúc sửa hồ sơ (30.7066ms)
+✔ TC-14 Gửi yêu cầu: thêm đúng 1 yêu cầu đang chờ; gửi lại thì báo trùng, không thêm dòng (165.9437ms)
+✔ TC-15 Thành viên thường không được gửi thay nhóm (72.3505ms)
+✔ TC-16 Thời hạn phản hồi: 3 và 30 ngày được nhận, 2 và 31 ngày bị từ chối (giá trị biên) (151.6686ms)
+✔ TC-11 Trưởng nhóm mời: thêm đúng 1 lời mời; mời lại thì báo trùng, không thêm dòng (141.3732ms)
+✔ TC-12 Thành viên thường mời thì bị từ chối, không có lời mời nào (54.6536ms)
+✖ TC-13 Nhóm đã đủ 10 người thì không mời thêm được người thứ 11 (190.1092ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1019.7733
+
+✖ failing tests:
+
+test at tests\integration\moi-thanh-vien.test.ts:2:2449
+✖ TC-13 Nhóm đã đủ 10 người thì không mời thêm được người thứ 11 (190.1092ms)
+  AssertionError [ERR_ASSERTION]: BUG-01: máy chủ vẫn nhận lời mời thứ 11 (số lời mời đã lưu: 1)
+      at TestContext.<anonymous> (E:\uit-connect-testing\tests\integration\moi-thanh-vien.test.ts:42:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+===== E2E TEST =====
+Đang build web, mất khoảng một phút...
+
+Running 2 tests using 1 worker
+
+  ok 1 tests\e2e\luong-chinh.spec.ts:9:1 › TC-17 Đăng nhập: sai mật khẩu thì báo lỗi, đúng thì quay lại đúng trang đang mở dở (3.2s)
+  ok 2 tests\e2e\luong-chinh.spec.ts:25:1 › TC-18 Sinh viên mới đăng ký rồi gửi yêu cầu kết nối tới một bài toán (3.0s)
+
+  2 passed (22.5s)
+
+===== TỔNG KẾT =====
+UNIT TEST         đạt hết
+INTEGRATION TEST  có test đỏ, xem chi tiết ở trên
+E2E TEST          đạt hết
